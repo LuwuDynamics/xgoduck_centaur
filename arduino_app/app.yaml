@@ -1,0 +1,6 @@
+name: XGO Duck Centaur
+description: Four-legged XGO Duck with flat feet, inverse kinematics and selectable trot, bound and pace gaits.
+icon: 🦆
+ports: [9527, 9528]
+bricks:
+  - arduino:web_ui

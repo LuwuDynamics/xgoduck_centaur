@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人马鸭 · XGO Duck</title>
+<link rel="icon" href="/xgo-favicon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/centaur.css?v=head50">
+<script src="/centaur.js?v=rear100" defer></script>
+<main>
+  <header>
+    <div><small>XGO DUCK　/　CENTAUR</small><h1>人马鸭</h1></div>
+    <div class="header-actions">
+      <nav class="nav"><a href="/">控制台</a><a href="/centaur.html" aria-current="page">人马鸭</a></nav>
+      <button id="arm" disabled>站立</button><button class="stop" id="off">舵机卸力</button>
+    </div>
+  </header>
+  <section class="state" aria-live="polite">
+    <b id="state">正在连接…</b><span id="legs">腿部舵机 — / 20</span><span id="rate"></span><span id="imu">IMU —</span>
+    <div id="notice" hidden></div>
+  </section>
+  <div class="layout">
+    <section>
+      <h2>步态选择</h2>
+      <div id="gaits">
+        <button data-gait="trot" aria-pressed="true"><i></i>对角交替<small>Trot</small></button>
+        <button data-gait="bound" aria-pressed="false"><i></i>前后交替<small>Bound</small></button>
+        <button data-gait="pace" aria-pressed="false"><i></i>左右交替<small>Pace</small></button>
+      </div>
+      <p class="hint">上方为前腿，同色的两条腿同时抬起。</p>
+      <label for="period">步态周期<output id="ms">360 ms</output></label>
+      <input id="period" type="range" min="300" max="400" step="10" value="360">
+      <label for="speed">速度<output id="percent">90%</output></label>
+      <input id="speed" type="range" min="0" max="100" value="90">
+      <p class="hint" id="limits"></p>
+    </section>
+    <section>
+      <h2>移动与旋转</h2>
+      <div id="pad">
+        <button data-key="q">↶ 左转<kbd>Q</kbd></button>
+        <button data-key="w">↑ 前进<kbd>W</kbd></button>
+        <button data-key="e">右转 ↷<kbd>E</kbd></button>
+        <button data-key="a">← 左移<kbd>A</kbd></button>
+        <button id="halt">停步<kbd>空格</kbd></button>
+        <button data-key="d">右移 →<kbd>D</kbd></button>
+        <button data-key="s">↓ 后退<kbd>S</kbd></button>
+      </div>
+      <p class="hint">按住移动，松开停步。方向和转向可组合。按 Esc 卸力。</p>
+    </section>
+  </div>
+  <section>
+    <h2>扬蹄</h2>
+    <button id="rear-play" disabled>执行扬蹄轨迹</button>
+    <button id="rear-pose" disabled>进入扬蹄构型并保持</button>
+    <p class="hint">停步后可用。完整动作会自动落地，保持时按「停步」或空格收回。扬蹄为开环动作，首次请扶稳机身防摔。</p>
+  </section>
+  <section id="head-panel">
+    <header><h2>头颈与嘴部</h2><button id="head-reset" disabled>恢复默认角度</button></header>
+    <div id="head-sliders">
+      <label>30　颈部俯仰<input type="range" min="-30" max="50" value="20" disabled><output>20°</output></label>
+      <label>31　头部俯仰<input type="range" min="-45" max="60" value="20" disabled><output>20°</output></label>
+      <label>32　左右转头<input type="range" min="-90" max="90" value="0" disabled><output>0°</output></label>
+      <label>33　左右歪头<input type="range" min="-25" max="25" value="0" disabled><output>0°</output></label>
+      <label>34　张嘴<input type="range" min="0" max="30" value="0" disabled><output>0°</output></label>
+    </div>
+    <p class="hint">站立后可调，行走时也能控制。每次重新站立时恢复默认角度。</p>
+  </section>
+  <p class="hint">平底足 · 髋部内收 5° · 最大步幅 50 mm · 10 ms 规划 · 临时 KP 15 / KD 0 · 首次站立请架空检查腿部零位和方向。控制页失联 0.3 秒后收步，2 秒后卸力。</p>
+</main>
+</html>

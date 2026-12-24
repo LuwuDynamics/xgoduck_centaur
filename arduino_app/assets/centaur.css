@@ -1,0 +1,40 @@
+main { max-width: 920px }
+#arm, #pad .held { background: #79dfc3; color: #0b2221; border-color: #79dfc3; font-weight: 650 }
+.state { display:flex; flex-wrap:wrap; gap:8px 20px; padding:14px 20px; color:#aabfd2 }
+.state b, output { color:#8ce2cc; font-variant-numeric:tabular-nums }
+.state b { margin-right:auto }
+#notice { width:100%; color:#f1ca86 }
+.layout { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+#gaits, #pad { display:grid; grid-template-columns:repeat(3,1fr); gap:9px }
+.layout button { padding:12px 2px; touch-action:manipulation }
+#gaits button { background:#101c29; border-color:#2a4055 }
+#gaits [aria-pressed=true] { border-color:#6de1c4; background:#183b3c; color:#99f4da }
+#gaits small, kbd { display:block; font-size:13px; margin-top:3px; color:#9cafc3 }
+i { display:block; width:8px; height:12px; margin:2px auto 26px; transform:translateX(-9px); border-radius:4px;
+    background:#6de1c4; box-shadow:18px 0 #8399ee,0 17px #8399ee,18px 17px #6de1c4 }
+[data-gait=bound] i { box-shadow:18px 0 #6de1c4,0 17px #8399ee,18px 17px #8399ee }
+[data-gait=pace] i { box-shadow:18px 0 #8399ee,0 17px #6de1c4,18px 17px #8399ee }
+label { margin-top:22px }
+#head-panel h2 { margin:0 }
+#head-reset { padding:7px 12px; font-size:14px }
+#head-sliders { margin-top:12px }
+#head-sliders label { display:grid; grid-template-columns:7em minmax(0,1fr) 3em; align-items:center; gap:10px; margin:0; font-size:15px }
+#head-sliders input { margin:0; height:42px; cursor:pointer }
+#head-sliders input:disabled { cursor:default; opacity:.5 }
+#head-sliders output { text-align:right }
+output { float:right }
+#pad button { min-height:84px; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
+#pad .held kbd { color:inherit }
+#halt { background:#403326; color:#ffd596; border-color:#97734a }
+[data-key=s] { grid-column:2 }
+@media(max-width:740px) {
+  .layout { display:flex; flex-direction:column; gap:0 }
+  section { padding:14px; margin-top:12px }
+  #pad button { min-height:60px }
+  .header-actions { width:100%; gap:8px }
+  .nav a { padding:7px }
+  .nav a[aria-current] { display:none }
+  #arm { margin-left:auto }
+  label { margin-top:12px }
+  input[type=range] { margin:8px 0 }
+}
