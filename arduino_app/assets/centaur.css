@@ -1,4 +1,5 @@
 main { max-width: 920px }
+.panel-header { flex-direction:row; align-items:center }
 #arm, #pad .held { background: #79dfc3; color: #0b2221; border-color: #79dfc3; font-weight: 650 }
 .state { display:flex; flex-wrap:wrap; gap:8px 20px; padding:14px 20px; color:#aabfd2 }
 .state b, output { color:#8ce2cc; font-variant-numeric:tabular-nums }
@@ -31,8 +32,9 @@ output { float:right }
   .layout { display:flex; flex-direction:column; gap:0 }
   section { padding:14px; margin-top:12px }
   #pad button { min-height:60px }
-  .header-actions { width:100%; gap:8px }
-  .nav a { padding:7px }
+  .header-actions { width:100%; gap:6px; font-size:14px }
+  .panel-header .nav a, .panel-header .header-actions > button { padding:7px }
+  .buttons button { flex:1 1 10em }
   .nav a[aria-current] { display:none }
   #arm { margin-left:auto }
   label { margin-top:12px }

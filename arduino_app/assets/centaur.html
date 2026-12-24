@@ -1,70 +1,74 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>人马鸭 · XGO Duck</title>
+<title data-zh="人马鸭 · XGO Duck">Centaur · XGO Duck</title>
 <link rel="icon" href="/xgo-favicon.png">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/centaur.css?v=head50">
-<script src="/centaur.js?v=rear100" defer></script>
+<link rel="stylesheet" href="/centaur.css?v=lang1">
+<script src="/panel-language.js?v=centaur1" defer></script>
+<script src="/centaur.js?v=lang1" defer></script>
 <main>
-  <header>
-    <div><small>XGO DUCK　/　CENTAUR</small><h1>人马鸭</h1></div>
+  <header class="panel-header">
+    <div><small>XGO DUCK　/　CENTAUR</small><h1 data-zh="人马鸭">Centaur</h1></div>
     <div class="header-actions">
-      <nav class="nav"><a href="/">控制台</a><a href="/centaur.html" aria-current="page">人马鸭</a></nav>
-      <button id="arm" disabled>站立</button><button class="stop" id="off">舵机卸力</button>
+      <nav class="nav"><a href="/" data-zh="控制台">Control</a><a href="/centaur.html" aria-current="page" data-zh="人马鸭">Centaur</a></nav>
+      <button id="language" type="button">中文</button>
+      <button id="arm" disabled data-zh="站立">Stand</button><button class="stop" id="off" data-zh="舵机卸力">Torque off</button>
     </div>
   </header>
   <section class="state" aria-live="polite">
-    <b id="state">正在连接…</b><span id="legs">腿部舵机 — / 20</span><span id="rate"></span><span id="imu">IMU —</span>
+    <b id="state" data-zh="正在连接…">Connecting…</b><span id="legs" data-zh="舵机 — / 25">Servos — / 25</span><span id="rate"></span><span id="imu">IMU —</span>
     <div id="notice" hidden></div>
   </section>
   <div class="layout">
     <section>
-      <h2>步态选择</h2>
+      <h2 data-zh="步态选择">Gait</h2>
       <div id="gaits">
-        <button data-gait="trot" aria-pressed="true"><i></i>对角交替<small>Trot</small></button>
-        <button data-gait="bound" aria-pressed="false"><i></i>前后交替<small>Bound</small></button>
-        <button data-gait="pace" aria-pressed="false"><i></i>左右交替<small>Pace</small></button>
+        <button data-gait="trot" aria-pressed="true"><i></i><span data-zh="对角交替">Trot</span><small data-zh="Trot">Diagonal pairs</small></button>
+        <button data-gait="bound" aria-pressed="false"><i></i><span data-zh="前后交替">Bound</span><small data-zh="Bound">Front / rear</small></button>
+        <button data-gait="pace" aria-pressed="false"><i></i><span data-zh="左右交替">Pace</span><small data-zh="Pace">Left / right</small></button>
       </div>
-      <p class="hint">上方为前腿，同色的两条腿同时抬起。</p>
-      <label for="period">步态周期<output id="ms">360 ms</output></label>
+      <p class="hint" data-zh="上方为前腿，同色的两条腿同时抬起。">Front legs are at the top. Matching colors lift together.</p>
+      <label for="period"><span data-zh="步态周期">Gait cycle</span><output id="ms">360 ms</output></label>
       <input id="period" type="range" min="300" max="400" step="10" value="360">
-      <label for="speed">速度<output id="percent">90%</output></label>
+      <label for="speed"><span data-zh="速度">Speed</span><output id="percent">90%</output></label>
       <input id="speed" type="range" min="0" max="100" value="90">
       <p class="hint" id="limits"></p>
     </section>
     <section>
-      <h2>移动与旋转</h2>
+      <h2 data-zh="移动与旋转">Move and turn</h2>
       <div id="pad">
-        <button data-key="q">↶ 左转<kbd>Q</kbd></button>
-        <button data-key="w">↑ 前进<kbd>W</kbd></button>
-        <button data-key="e">右转 ↷<kbd>E</kbd></button>
-        <button data-key="a">← 左移<kbd>A</kbd></button>
-        <button id="halt">停步<kbd>空格</kbd></button>
-        <button data-key="d">右移 →<kbd>D</kbd></button>
-        <button data-key="s">↓ 后退<kbd>S</kbd></button>
+        <button data-key="q"><span data-zh="↶ 左转">↶ Turn left</span><kbd>Q</kbd></button>
+        <button data-key="w"><span data-zh="↑ 前进">↑ Forward</span><kbd>W</kbd></button>
+        <button data-key="e"><span data-zh="右转 ↷">Turn right ↷</span><kbd>E</kbd></button>
+        <button data-key="a"><span data-zh="← 左移">← Left</span><kbd>A</kbd></button>
+        <button id="halt"><span id="halt-label" data-zh="停步">Stop</span><kbd data-zh="空格">Space</kbd></button>
+        <button data-key="d"><span data-zh="右移 →">Right →</span><kbd>D</kbd></button>
+        <button data-key="s"><span data-zh="↓ 后退">↓ Back</span><kbd>S</kbd></button>
       </div>
-      <p class="hint">按住移动，松开停步。方向和转向可组合。按 Esc 卸力。</p>
+      <p class="hint" data-zh="按住移动，松开停步。方向和转向可组合。按 Esc 卸力。">Hold to move and release to stop. You can move and turn together. Press Esc to turn torque off.</p>
     </section>
   </div>
   <section>
-    <h2>扬蹄</h2>
-    <button id="rear-play" disabled>执行扬蹄轨迹</button>
-    <button id="rear-pose" disabled>进入扬蹄构型并保持</button>
-    <p class="hint">停步后可用。完整动作会自动落地，保持时按「停步」或空格收回。扬蹄为开环动作，首次请扶稳机身防摔。</p>
+    <h2 data-zh="扬蹄">Rear up</h2>
+    <div class="buttons">
+      <button id="rear-play" disabled data-zh="执行扬蹄轨迹">Rear up and return</button>
+      <button id="rear-pose" disabled data-zh="进入扬蹄构型并保持">Rear up and hold</button>
+    </div>
+    <p class="hint" data-zh="停步后可用。完整动作会自动落地，保持时按「收回扬蹄」或空格收回。扬蹄为开环动作，首次请扶稳机身防摔。">Stop walking first. The full sequence returns to all fours automatically. To end a hold, select Lower or press Space. This is an open-loop motion. Support the body on the first attempt to prevent a fall.</p>
   </section>
   <section id="head-panel">
-    <header><h2>头颈与嘴部</h2><button id="head-reset" disabled>恢复默认角度</button></header>
+    <header><h2 data-zh="头颈与嘴部">Head, neck and beak</h2><button id="head-reset" disabled data-zh="恢复默认角度">Reset angles</button></header>
     <div id="head-sliders">
-      <label>30　颈部俯仰<input type="range" min="-30" max="50" value="20" disabled><output>20°</output></label>
-      <label>31　头部俯仰<input type="range" min="-45" max="60" value="20" disabled><output>20°</output></label>
-      <label>32　左右转头<input type="range" min="-90" max="90" value="0" disabled><output>0°</output></label>
-      <label>33　左右歪头<input type="range" min="-25" max="25" value="0" disabled><output>0°</output></label>
-      <label>34　张嘴<input type="range" min="0" max="30" value="0" disabled><output>0°</output></label>
+      <label><span data-zh="30　颈部俯仰">30 Neck pitch</span><input type="range" min="-30" max="50" value="20" disabled><output>20°</output></label>
+      <label><span data-zh="31　头部俯仰">31 Head pitch</span><input type="range" min="-45" max="60" value="20" disabled><output>20°</output></label>
+      <label><span data-zh="32　左右转头">32 Head yaw</span><input type="range" min="-90" max="90" value="0" disabled><output>0°</output></label>
+      <label><span data-zh="33　左右歪头">33 Head roll</span><input type="range" min="-25" max="25" value="0" disabled><output>0°</output></label>
+      <label><span data-zh="34　张嘴">34 Beak</span><input type="range" min="0" max="30" value="0" disabled><output>0°</output></label>
     </div>
-    <p class="hint">站立后可调，行走时也能控制。每次重新站立时恢复默认角度。</p>
+    <p class="hint" data-zh="站立后可调，行走时也能控制。每次重新站立时恢复默认角度。">Adjust while standing or walking. Pressing Stand resets these angles.</p>
   </section>
-  <p class="hint">平底足 · 髋部内收 5° · 最大步幅 50 mm · 10 ms 规划 · 临时 KP 15 / KD 0 · 首次站立请架空检查腿部零位和方向。控制页失联 0.3 秒后收步，2 秒后卸力。</p>
+  <p class="hint" data-zh="平底足 · 髋部内收 5° · 最大步幅 50 mm · 10 ms 规划 · 临时 KP 15 / KD 0 · 首次站立请架空检查腿部零位和方向。控制页失联 0.3 秒后收步，2 秒后卸力。">Flat feet · 5° inward hip roll · 50 mm max stride · 10 ms planning cycle · Temporary KP 15 / KD 0. On the first stand, lift the robot clear of the ground to check leg alignment and direction. If the control page disconnects, walking stops after 0.3 s and torque turns off after 2 s.</p>
 </main>
 </html>

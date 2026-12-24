@@ -2,7 +2,7 @@
 (() => {
   const cockpitURL = new URL('/', location.href);
   cockpitURL.port = '';
-  document.getElementById('cockpit-link').setAttribute('href', cockpitURL.href);
+  document.getElementById('cockpit-link')?.setAttribute('href', cockpitURL.href);
 
   const systemChinese = () => /^zh(?:[-_]|$)/i.test(navigator.languages?.[0] || navigator.language || 'en');
   let chinese = systemChinese();
